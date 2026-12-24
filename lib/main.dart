@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:timezone/data/latest.dart' as tz;
+import 'package:timezone/timezone.dart' as tz;
 import 'screens/home_screen.dart';
 import 'screens/health_screen.dart';
 import 'screens/schedule_screen.dart';
@@ -8,8 +11,23 @@ import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
 import 'models/user_data.dart';
 
+final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+    FlutterLocalNotificationsPlugin();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  try {
+    tz.initializeTimeZones();
+    const initializationSettingsAndroid =
+        AndroidInitializationSettings('@mipmap/ic_launcher');
+    const initializationSettings =
+        InitializationSettings(android: initializationSettingsAndroid);
+    await flutterLocalNotificationsPlugin.initialize(initializationSettings);
+  } catch (e) {
+    debugPrint('تهيئة الإشعارات فشلت: $e');
+  }
+
   runApp(const ClockMauytinAram());
 }
 
