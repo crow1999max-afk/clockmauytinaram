@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static final darkTheme = ThemeData(
     brightness: Brightness.dark,
     primaryColor: const Color(0xFF6C63FF),
     scaffoldBackgroundColor: const Color(0xFF0A0E21),
+    fontFamily: 'Cairo',
     colorScheme: const ColorScheme.dark(
       primary: Color(0xFF6C63FF),
       secondary: Color(0xFF00D9FF),
@@ -29,14 +29,15 @@ class AppTheme {
         color: Color(0xFFF8FAFC),
         fontSize: 20,
         fontWeight: FontWeight.w700,
+        fontFamily: 'Cairo',
       ),
     ),
-    textTheme: GoogleFonts.cairoTextTheme().copyWith(
-      headlineLarge: const TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w800, fontSize: 28),
-      headlineMedium: const TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w700, fontSize: 22),
-      bodyLarge: const TextStyle(color: Color(0xFFF8FAFC), fontSize: 16),
-      bodyMedium: const TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
-      labelLarge: const TextStyle(color: Color(0xFF6C63FF), fontWeight: FontWeight.w600, fontSize: 14),
+    textTheme: const TextTheme(
+      headlineLarge: TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w800, fontSize: 28, fontFamily: 'Cairo'),
+      headlineMedium: TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w700, fontSize: 22, fontFamily: 'Cairo'),
+      bodyLarge: TextStyle(color: Color(0xFFF8FAFC), fontSize: 16, fontFamily: 'Cairo'),
+      bodyMedium: TextStyle(color: Color(0xFF94A3B8), fontSize: 14, fontFamily: 'Cairo'),
+      labelLarge: TextStyle(color: Color(0xFF6C63FF), fontWeight: FontWeight.w600, fontSize: 14, fontFamily: 'Cairo'),
     ),
   );
 }
