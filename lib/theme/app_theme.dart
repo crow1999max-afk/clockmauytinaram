@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static final darkTheme = ThemeData(
@@ -30,13 +31,12 @@ class AppTheme {
         fontWeight: FontWeight.w700,
       ),
     ),
-    textTheme: const TextTheme(
-      headlineLarge: TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w800, fontSize: 28),
-      headlineMedium: TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w700, fontSize: 22),
-      bodyLarge: TextStyle(color: Color(0xFFF8FAFC), fontSize: 16),
-      bodyMedium: TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
-      labelLarge: TextStyle(color: Color(0xFF6C63FF), fontWeight: FontWeight.w600, fontSize: 14),
+    textTheme: GoogleFonts.cairoTextTheme().copyWith(
+      headlineLarge: const TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w800, fontSize: 28),
+      headlineMedium: const TextStyle(color: Color(0xFFF8FAFC), fontWeight: FontWeight.w700, fontSize: 22),
+      bodyLarge: const TextStyle(color: Color(0xFFF8FAFC), fontSize: 16),
+      bodyMedium: const TextStyle(color: Color(0xFF94A3B8), fontSize: 14),
+      labelLarge: const TextStyle(color: Color(0xFF6C63FF), fontWeight: FontWeight.w600, fontSize: 14),
     ),
-    fontFamily: 'Cairo',
   );
 }
