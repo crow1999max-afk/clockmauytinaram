@@ -6,12 +6,10 @@ import 'screens/health_screen.dart';
 import 'screens/schedule_screen.dart';
 import 'screens/settings_screen.dart';
 import 'theme/app_theme.dart';
-import 'services/notification_service.dart';
 import 'models/user_data.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await NotificationService.init();
   runApp(const ClockMauytinAram());
 }
 
